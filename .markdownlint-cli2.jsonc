@@ -1,0 +1,6 @@
+{
+  "config": ".markdownlint.jsonc",
+  "globs": [
+    "**/*.md"
+  ]
+}

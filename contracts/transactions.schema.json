@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HealthcareTransaction",
+  "type": "object",
+  "description": "De-identified healthcare transaction used for compliance reporting and risk scoring.",
+  "properties": {
+    "transaction_id": {
+      "type": "string",
+      "description": "Unique identifier for the transaction."
+    },
+    "patient_id": {
+      "type": "string",
+      "description": "Surrogate patient identifier, not PHI."
+    },
+    "encounter_id": {
+      "type": "string",
+      "description": "Encounter or visit identifier."
+    },
+    "event_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event occurred (UTC)."
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date bucket for partitioning (YYYY-MM-DD)."
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": [
+        "CLAIM",
+        "PAYMENT",
+        "ADJUSTMENT",
+        "VISIT",
+        "LAB_RESULT"
+      ],
+      "description": "Type of transaction/event."
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Monetary amount associated with the transaction."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code, e.g. 'USD'."
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Facility identifier (surrogate)."
+    },
+    "line_of_business": {
+      "type": "string",
+      "description": "Commercial, Medicare, Medicaid, etc."
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source application identifier."
+    },
+    "is_test_data": {
+      "type": "boolean",
+      "description": "True if record is synthetic/test data."
+    },
+    "ingest_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event was ingested."
+    }
+  },
+  "required": [
+    "transaction_id",
+    "patient_id",
+    "event_timestamp",
+    "event_date",
+    "transaction_type",
+    "amount",
+    "currency",
+    "source_system",
+    "is_test_data"
+  ],
+  "additionalProperties": false
+}

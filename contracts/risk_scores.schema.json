@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RiskScore",
+  "type": "object",
+  "description": "Risk score output from the ML model for a transaction or patient.",
+  "properties": {
+    "risk_score_id": {
+      "type": "string",
+      "description": "Unique identifier for this risk score record."
+    },
+    "transaction_id": {
+      "type": "string",
+      "description": "Foreign key to HealthcareTransaction.transaction_id."
+    },
+    "patient_id": {
+      "type": "string",
+      "description": "Surrogate patient identifier."
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Risk score between 0 and 1."
+    },
+    "score_band": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "description": "Banded risk level for easier consumption."
+    },
+    "model_name": {
+      "type": "string",
+      "description": "Logical name of the model used."
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Model version from Azure ML registry."
+    },
+    "features_version": {
+      "type": "string",
+      "description": "Version of the feature set / transformation logic."
+    },
+    "scored_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this score was generated (UTC)."
+    },
+    "pipeline_run_id": {
+      "type": "string",
+      "description": "Identifier for the pipeline run that produced this score."
+    },
+    "explanation_available": {
+      "type": "boolean",
+      "description": "Whether feature importance / explanation is available."
+    }
+  },
+  "required": [
+    "risk_score_id",
+    "transaction_id",
+    "score",
+    "score_band",
+    "model_version",
+    "scored_at",
+    "pipeline_run_id"
+  ],
+  "additionalProperties": false
+}
